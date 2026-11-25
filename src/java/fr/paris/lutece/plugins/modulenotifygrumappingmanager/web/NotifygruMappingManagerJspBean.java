@@ -56,9 +56,10 @@ import fr.paris.lutece.portal.util.mvc.commons.annotations.View;
 import fr.paris.lutece.portal.web.cdi.mvc.Models;
 import fr.paris.lutece.portal.web.util.IPager;
 import fr.paris.lutece.portal.web.util.Pager;
-import fr.paris.lutece.util.ReferenceItem;
 import fr.paris.lutece.util.ReferenceList;
 import fr.paris.lutece.util.url.UrlItem;
+
+import org.apache.commons.lang3.math.NumberUtils;
 import java.util.HashMap;
 
 /**
@@ -265,23 +266,36 @@ public class NotifygruMappingManagerJspBean extends MVCAdminJspBean
         }
 
         _notifygrumappingmanager.setBeanKey( request.getParameter( PARAMS_REQUEST_BEAN_KEY ) );
-        _notifygrumappingmanager.setEmail( Integer.parseInt( request.getParameter( PARAMS_REQUEST_EMAIL ) ) );
-        _notifygrumappingmanager.setConnectionId( Integer.parseInt( request.getParameter( PARAMS_REQUEST_CONNECTION_ID ) ) );
-        _notifygrumappingmanager.setCustomerId( Integer.parseInt( request.getParameter( PARAMS_REQUEST_CUSTOMER_ID ) ) );
-        _notifygrumappingmanager.setMobilePhoneNumber( Integer.parseInt( request.getParameter( PARAMS_REQUEST_MOBILE_PHONE_NUMBER ) ) );
-        _notifygrumappingmanager.setFixedPhoneNumber( Integer.parseInt( request.getParameter( PARAMS_REQUEST_FIXED_PHONE_NUMBER ) ) );
-        _notifygrumappingmanager.setDemandReference( Integer.parseInt( request.getParameter( PARAMS_REQUEST_DEMAND_REFERENCE ) ) );
+        // a position select may be absent (no question offered for the provider): no mapping for that field
+        _notifygrumappingmanager.setEmail( position( request, PARAMS_REQUEST_EMAIL ) );
+        _notifygrumappingmanager.setConnectionId( position( request, PARAMS_REQUEST_CONNECTION_ID ) );
+        _notifygrumappingmanager.setCustomerId( position( request, PARAMS_REQUEST_CUSTOMER_ID ) );
+        _notifygrumappingmanager.setMobilePhoneNumber( position( request, PARAMS_REQUEST_MOBILE_PHONE_NUMBER ) );
+        _notifygrumappingmanager.setFixedPhoneNumber( position( request, PARAMS_REQUEST_FIXED_PHONE_NUMBER ) );
+        _notifygrumappingmanager.setDemandReference( position( request, PARAMS_REQUEST_DEMAND_REFERENCE ) );
+        _notifygrumappingmanager.setDemandeTypeId( NumberUtils.toInt( request.getParameter( PARAMS_REQUEST_DEMANDETYPE ), 0 ) );
+    }
 
-        try
-        {
-            _notifygrumappingmanager.setDemandeTypeId( Integer.parseInt( request.getParameter( PARAMS_REQUEST_DEMANDETYPE ) ) );
-        }
-        catch( NumberFormatException nfe )
-        {
-            _notifygrumappingmanager.setDemandeTypeId( 0 );
-            AppLogService.info( "Unable to parse entered value for integer DemandTypeId. Value set to 0" );
-        }
+    /**
+     * Reads the position selected for a field of the mapping
+     * 
+     * @param request
+     *            the request
+     * @param strParameter
+     *            the parameter of the field
+     * @return the position, or {@link NotifygruMappingManagerService#MAPPING_POSITION_NONE} when the field is absent or invalid
+     */
+    private static int position( HttpServletRequest request, String strParameter )
+    {
+        return NumberUtils.toInt( request.getParameter( strParameter ), NotifygruMappingManagerService.MAPPING_POSITION_NONE );
+    }
 
+    /**
+     * @return the mapping read by the last populate
+     */
+    NotifygruMappingManager getPopulatedMapping( )
+    {
+        return _notifygrumappingmanager;
     }
 
     private Boolean exitMapping( )
@@ -346,17 +360,8 @@ public class NotifygruMappingManagerJspBean extends MVCAdminJspBean
 
         if ( _notifygrumappingmanager != null )
         {
-            for ( ReferenceItem provider : NotifygruMappingManagerService.getListProvider( ) )
-            {
-
-                AppLogService.debug( "\n\n\n\n\n\n  provider.getCode() = " + provider.getCode( ) + "    _notifygrumappingmanager.getBeanKey() = "
-                        + _notifygrumappingmanager.getBeanKey( ) );
-                if ( provider.getCode( ).equals( _notifygrumappingmanager.getBeanKey( ) ) )
-                {
-                    referenceListBean.add( provider );
-                    listPosition = NotifygruMappingManagerService.getMappingPropertiesOfProvider( provider.getCode( ) );
-                }
-            }
+            referenceListBean = NotifygruMappingManagerService.getProviderListOfMapping( _notifygrumappingmanager.getBeanKey( ) );
+            listPosition = NotifygruMappingManagerService.getMappingPropertiesOfProvider( _notifygrumappingmanager.getBeanKey( ) );
         }
 
         model.put( MARK_NOTIFYGRUMAPPINGMANAGER, _notifygrumappingmanager );

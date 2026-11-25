@@ -40,7 +40,10 @@ import java.util.Collection;
 
 
 import fr.paris.lutece.portal.service.i18n.I18nService;
+import fr.paris.lutece.util.ReferenceItem;
 import fr.paris.lutece.util.ReferenceList;
+
+import org.apache.commons.lang3.StringUtils;
 import jakarta.enterprise.inject.spi.CDI;
 
 public class NotifygruMappingManagerService
@@ -65,6 +68,31 @@ public class NotifygruMappingManagerService
         }
 
         return refenreceList;
+    }
+
+    /**
+     * Provider list of the modify page of a mapping: the provider of the mapping, also when it is no longer offered (the
+     * appointment form was deactivated or deleted), so that the mapping stays modifiable
+     * 
+     * @param strBeanKey
+     *            the bean key of the mapping
+     * @return the provider of the mapping
+     */
+    public static ReferenceList getProviderListOfMapping( String strBeanKey )
+    {
+        ReferenceList referenceListBean = new ReferenceList( );
+        for ( ReferenceItem provider : getListProvider( ) )
+        {
+            if ( provider.getCode( ).equals( strBeanKey ) )
+            {
+                referenceListBean.add( provider );
+            }
+        }
+        if ( referenceListBean.isEmpty( ) && StringUtils.isNotEmpty( strBeanKey ) )
+        {
+            referenceListBean.addItem( strBeanKey, strBeanKey );
+        }
+        return referenceListBean;
     }
 
     public static ReferenceList getMappingPropertiesOfProvider( String strKey )
