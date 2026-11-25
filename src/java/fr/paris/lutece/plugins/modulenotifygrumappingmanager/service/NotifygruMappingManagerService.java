@@ -37,9 +37,11 @@ import fr.paris.lutece.plugins.workflow.service.provider.ProviderManagerUtil;
 import fr.paris.lutece.plugins.workflowcore.service.provider.IProviderManager;
 import fr.paris.lutece.plugins.workflowcore.service.provider.ProviderDescription;
 import java.util.Collection;
+import java.util.List;
 
 
 import fr.paris.lutece.portal.service.i18n.I18nService;
+import fr.paris.lutece.api.user.User;
 import fr.paris.lutece.util.ReferenceItem;
 import fr.paris.lutece.util.ReferenceList;
 
@@ -54,20 +56,69 @@ public class NotifygruMappingManagerService
 
     public static ReferenceList getListProvider( )
     {
+        return buildListProvider( CDI.current( ).select( IProviderManagerWithMapping.class ).stream( ).toList( ), null );
+    }
+
+    /**
+     * Providers an administrator may see and map
+     * 
+     * @param user
+     *            the administrator
+     * @return the providers allowed
+     */
+    public static ReferenceList getListProvider( User user )
+    {
+        return buildListProvider( CDI.current( ).select( IProviderManagerWithMapping.class ).stream( ).toList( ), user );
+    }
+
+    /**
+     * Builds the provider list of the given managers
+     * 
+     * @param listProviderManager
+     *            the provider managers
+     * @param user
+     *            the administrator, or null for every provider
+     * @return the providers
+     */
+    static ReferenceList buildListProvider( List<IProviderManagerWithMapping> listProviderManager, User user )
+    {
         ReferenceList refenreceList = new ReferenceList( );
 
-        for ( IProviderManagerWithMapping providerManager : CDI.current( ).select( IProviderManagerWithMapping.class ).stream( ).toList( ) )
+        for ( IProviderManagerWithMapping providerManager : listProviderManager )
         {
             Collection<ProviderDescription> collectionProviderDescriptions = providerManager.getAllProviderDescriptions( );
 
             for ( ProviderDescription providerDescription : collectionProviderDescriptions )
             {
-                refenreceList.addItem( ProviderManagerUtil.buildCompleteProviderId( providerManager.getId( ), providerDescription.getId( ) ),
-                        providerDescription.getLabel( ) );
+                if ( user == null || providerManager.isAuthorized( providerDescription.getId( ), user ) )
+                {
+                    refenreceList.addItem( ProviderManagerUtil.buildCompleteProviderId( providerManager.getId( ), providerDescription.getId( ) ),
+                            providerDescription.getLabel( ) );
+                }
             }
         }
 
         return refenreceList;
+    }
+
+    /**
+     * Tells whether an administrator may see and map the provider of a bean key
+     * 
+     * @param strBeanKey
+     *            the bean key (provider manager id + provider id)
+     * @param user
+     *            the administrator
+     * @return false when the provider manager refuses it
+     */
+    public static boolean isAuthorized( String strBeanKey, User user )
+    {
+        if ( strBeanKey == null )
+        {
+            return true;
+        }
+        IProviderManager providerManager = ProviderManagerUtil.retrieveProviderManager( ProviderManagerUtil.fetchProviderManagerId( strBeanKey ) );
+        return !( providerManager instanceof IProviderManagerWithMapping providerManagerWithMapping )
+                || providerManagerWithMapping.isAuthorized( ProviderManagerUtil.fetchProviderId( strBeanKey ), user );
     }
 
     /**

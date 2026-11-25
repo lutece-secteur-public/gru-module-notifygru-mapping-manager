@@ -45,6 +45,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import fr.paris.lutece.plugins.modulenotifygrumappingmanager.business.NotifygruMappingManager;
 import fr.paris.lutece.plugins.modulenotifygrumappingmanager.business.NotifygruMappingManagerHome;
 import fr.paris.lutece.plugins.modulenotifygrumappingmanager.service.NotifygruMappingManagerService;
+import fr.paris.lutece.portal.service.admin.AccessDeniedException;
 import fr.paris.lutece.portal.service.message.AdminMessage;
 import fr.paris.lutece.portal.service.message.AdminMessageService;
 import fr.paris.lutece.portal.service.util.AppLogService;
@@ -61,6 +62,7 @@ import fr.paris.lutece.util.url.UrlItem;
 
 import org.apache.commons.lang3.math.NumberUtils;
 import java.util.HashMap;
+import java.util.stream.Collectors;
 
 /**
  * This class provides the user interface to manage NotifygruMappingManager features ( manage, create, modify, remove )
@@ -153,8 +155,10 @@ public class NotifygruMappingManagerJspBean extends MVCAdminJspBean
     @View( value = VIEW_MANAGE_NOTIFYGRUMAPPINGMANAGERS, defaultView = true )
     public String getManageNotifygruMappingManagers( HttpServletRequest request )
     {
-        ReferenceList referenceListBean = NotifygruMappingManagerService.getListProvider( );
-        List<NotifygruMappingManager> listNotifygruMappingManagers = NotifygruMappingManagerHome.getNotifygruMappingManagersList( );
+        ReferenceList referenceListBean = NotifygruMappingManagerService.getListProvider( getUser( ) );
+        // only the mappings of the providers the administrator may see (e.g. workgroup of the appointment form)
+        List<NotifygruMappingManager> listNotifygruMappingManagers = NotifygruMappingManagerHome.getNotifygruMappingManagersList( ).stream( )
+                .filter( mapping -> NotifygruMappingManagerService.isAuthorized( mapping.getBeanKey( ), getUser( ) ) ).collect( Collectors.toList( ) );
         
         //Fill a map with correspondances between fields position and fields name for all the provider
         Map<String,ReferenceList> mapBeanListPosition = new HashMap<>();
@@ -186,12 +190,16 @@ public class NotifygruMappingManagerJspBean extends MVCAdminJspBean
      * @return the html code of the notifygrumappingmanager form
      */
     @View( VIEW_CREATE_NOTIFYGRUMAPPINGMANAGER )
-    public String getCreateNotifygruMappingManager( HttpServletRequest request )
+    public String getCreateNotifygruMappingManager( HttpServletRequest request ) throws AccessDeniedException
     {
         _notifygrumappingmanager = new NotifygruMappingManager( );
 
-        ReferenceList referenceListBean = NotifygruMappingManagerService.getListProvider( );
+        ReferenceList referenceListBean = NotifygruMappingManagerService.getListProvider( getUser( ) );
         String strCurrentBeanKey = request.getParameter( PARAMS_REQUEST_BEAN_KEY );
+        if ( strCurrentBeanKey != null )
+        {
+            checkAuthorized( strCurrentBeanKey );
+        }
 
         model.put( MARK_NOTIFYGRUMAPPINGMANAGER, _notifygrumappingmanager );
         model.put( MARK_NOTIFYGRU_FORM_LIST_PROVIDER, referenceListBean );
@@ -228,9 +236,10 @@ public class NotifygruMappingManagerJspBean extends MVCAdminJspBean
      * @return The Jsp URL of the process result
      */
     @Action( ACTION_CREATE_NOTIFYGRUMAPPINGMANAGER )
-    public String doCreateNotifygruMappingManager( HttpServletRequest request )
+    public String doCreateNotifygruMappingManager( HttpServletRequest request ) throws AccessDeniedException
     {
         populate( request );
+        checkAuthorized( _notifygrumappingmanager.getBeanKey( ) );
 
         // Check constraints
         if ( !validateBean( _notifygrumappingmanager, VALIDATION_ATTRIBUTES_PREFIX ) )
@@ -333,9 +342,14 @@ public class NotifygruMappingManagerJspBean extends MVCAdminJspBean
      * @return the jsp URL to display the form to manage notifygrumappingmanagers
      */
     @Action( ACTION_REMOVE_NOTIFYGRUMAPPINGMANAGER )
-    public String doRemoveNotifygruMappingManager( HttpServletRequest request )
+    public String doRemoveNotifygruMappingManager( HttpServletRequest request ) throws AccessDeniedException
     {
         int nId = Integer.parseInt( request.getParameter( PARAMETER_ID_NOTIFYGRUMAPPINGMANAGER ) );
+        NotifygruMappingManager stored = NotifygruMappingManagerHome.findByPrimaryKey( nId );
+        if ( stored != null )
+        {
+            checkAuthorized( stored.getBeanKey( ) );
+        }
         NotifygruMappingManagerHome.remove( nId );
         addInfo( INFO_NOTIFYGRUMAPPINGMANAGER_REMOVED, getLocale( ) );
 
@@ -350,7 +364,7 @@ public class NotifygruMappingManagerJspBean extends MVCAdminJspBean
      * @return The HTML form to update info
      */
     @View( VIEW_MODIFY_NOTIFYGRUMAPPINGMANAGER )
-    public String getModifyNotifygruMappingManager( HttpServletRequest request )
+    public String getModifyNotifygruMappingManager( HttpServletRequest request ) throws AccessDeniedException
     {
         int nId = NumberUtils.toInt( request.getParameter( PARAMETER_ID_NOTIFYGRUMAPPINGMANAGER ), -1 );
 
@@ -363,6 +377,7 @@ public class NotifygruMappingManagerJspBean extends MVCAdminJspBean
             return redirectView( request, VIEW_MANAGE_NOTIFYGRUMAPPINGMANAGERS );
         }
 
+        checkAuthorized( _notifygrumappingmanager.getBeanKey( ) );
         ReferenceList referenceListBean = NotifygruMappingManagerService.getProviderListOfMapping( _notifygrumappingmanager.getBeanKey( ) );
         ReferenceList listPosition = NotifygruMappingManagerService.getMappingPropertiesOfProvider( _notifygrumappingmanager.getBeanKey( ) );
 
@@ -381,9 +396,15 @@ public class NotifygruMappingManagerJspBean extends MVCAdminJspBean
      * @return The Jsp URL of the process result
      */
     @Action( ACTION_MODIFY_NOTIFYGRUMAPPINGMANAGER )
-    public String doModifyNotifygruMappingManager( HttpServletRequest request )
+    public String doModifyNotifygruMappingManager( HttpServletRequest request ) throws AccessDeniedException
     {
         populate( request );
+        checkAuthorized( _notifygrumappingmanager.getBeanKey( ) );
+        NotifygruMappingManager stored = NotifygruMappingManagerHome.findByPrimaryKey( _notifygrumappingmanager.getId( ) );
+        if ( stored != null )
+        {
+            checkAuthorized( stored.getBeanKey( ) );
+        }
 
         // Check constraints
         if ( !validateBean( _notifygrumappingmanager, VALIDATION_ATTRIBUTES_PREFIX ) )
@@ -395,5 +416,21 @@ public class NotifygruMappingManagerJspBean extends MVCAdminJspBean
         addInfo( INFO_NOTIFYGRUMAPPINGMANAGER_UPDATED, getLocale( ) );
 
         return redirectView( request, VIEW_MANAGE_NOTIFYGRUMAPPINGMANAGERS );
+    }
+
+    /**
+     * Refuses a provider the administrator may not map (e.g. appointment form of another workgroup)
+     * 
+     * @param strBeanKey
+     *            the bean key of the provider
+     * @throws AccessDeniedException
+     *             when the provider manager refuses it
+     */
+    private void checkAuthorized( String strBeanKey ) throws AccessDeniedException
+    {
+        if ( !NotifygruMappingManagerService.isAuthorized( strBeanKey, getUser( ) ) )
+        {
+            throw new AccessDeniedException( "Provider " + strBeanKey + " not authorized" );
+        }
     }
 }

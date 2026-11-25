@@ -38,6 +38,7 @@ import fr.paris.lutece.plugins.workflowcore.service.provider.ProviderDescription
 import java.util.Collection;
 
 
+import fr.paris.lutece.api.user.User;
 import fr.paris.lutece.util.ReferenceList;
 
 /**
@@ -61,5 +62,20 @@ public interface IProviderManagerWithMapping extends IProviderManager
      * @return ReferenceList
      */
     ReferenceList getMappingPropertiesForProvider( String strProviderId );
+
+    /**
+     * Tells whether an administrator may see and map a provider (e.g. the workgroup of the resource behind it). Default:
+     * every provider is allowed.
+     * 
+     * @param strProviderId
+     *            the provider id
+     * @param user
+     *            the administrator
+     * @return true when allowed
+     */
+    default boolean isAuthorized( String strProviderId, User user )
+    {
+        return true;
+    }
 
 }
