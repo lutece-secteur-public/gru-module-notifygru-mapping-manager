@@ -132,6 +132,7 @@ public class NotifygruMappingManagerJspBean extends MVCAdminJspBean
     private static final String INFO_NOTIFYGRUMAPPINGMANAGER_CREATED = "modulenotifygrumappingmanager.info.notifygrumappingmanager.created";
     private static final String INFO_NOTIFYGRUMAPPINGMANAGER_UPDATED = "modulenotifygrumappingmanager.info.notifygrumappingmanager.updated";
     private static final String INFO_NOTIFYGRUMAPPINGMANAGER_REMOVED = "modulenotifygrumappingmanager.info.notifygrumappingmanager.removed";
+    private static final String ERROR_NOTIFYGRUMAPPINGMANAGER_NOT_FOUND = "modulenotifygrumappingmanager.error.notifygrumappingmanager.notFound";
 
     private NotifygruMappingManager _notifygrumappingmanager;
 
@@ -351,18 +352,19 @@ public class NotifygruMappingManagerJspBean extends MVCAdminJspBean
     @View( VIEW_MODIFY_NOTIFYGRUMAPPINGMANAGER )
     public String getModifyNotifygruMappingManager( HttpServletRequest request )
     {
-        int nId = Integer.parseInt( request.getParameter( PARAMETER_ID_NOTIFYGRUMAPPINGMANAGER ) );
+        int nId = NumberUtils.toInt( request.getParameter( PARAMETER_ID_NOTIFYGRUMAPPINGMANAGER ), -1 );
 
         _notifygrumappingmanager = NotifygruMappingManagerHome.findByPrimaryKey( nId );
 
-        ReferenceList referenceListBean = new ReferenceList( );
-        ReferenceList listPosition = new ReferenceList( );
-
-        if ( _notifygrumappingmanager != null )
+        if ( _notifygrumappingmanager == null )
         {
-            referenceListBean = NotifygruMappingManagerService.getProviderListOfMapping( _notifygrumappingmanager.getBeanKey( ) );
-            listPosition = NotifygruMappingManagerService.getMappingPropertiesOfProvider( _notifygrumappingmanager.getBeanKey( ) );
+            // deleted meanwhile (other tab, stale list) or wrong id
+            addError( ERROR_NOTIFYGRUMAPPINGMANAGER_NOT_FOUND, getLocale( ) );
+            return redirectView( request, VIEW_MANAGE_NOTIFYGRUMAPPINGMANAGERS );
         }
+
+        ReferenceList referenceListBean = NotifygruMappingManagerService.getProviderListOfMapping( _notifygrumappingmanager.getBeanKey( ) );
+        ReferenceList listPosition = NotifygruMappingManagerService.getMappingPropertiesOfProvider( _notifygrumappingmanager.getBeanKey( ) );
 
         model.put( MARK_NOTIFYGRUMAPPINGMANAGER, _notifygrumappingmanager );
         model.put( MARK_NOTIFYGRU_FORM_LIST_PROVIDER, referenceListBean );
