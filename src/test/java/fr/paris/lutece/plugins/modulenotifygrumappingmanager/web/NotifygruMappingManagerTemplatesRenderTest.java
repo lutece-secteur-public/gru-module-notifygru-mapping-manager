@@ -46,6 +46,7 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 import fr.paris.lutece.portal.service.template.HtmlAttributesMethod;
+import fr.paris.lutece.util.html.Paginator;
 import freemarker.cache.FileTemplateLoader;
 import freemarker.cache.MultiTemplateLoader;
 import freemarker.cache.TemplateLoader;
@@ -64,6 +65,7 @@ public class NotifygruMappingManagerTemplatesRenderTest
     private static final String TEMPLATES_ROOT = "webapp/WEB-INF/templates";
     private static final String CORE_TEMPLATES_ROOT = "target/lutece/WEB-INF/templates";
     private static final String COMMONS = "commons_bs5_tabler.html";
+    private static final String TEMPLATE_MANAGE = "admin/plugins/modulenotifygrumappingmanager/manage_notifygrumappingmanagers.html";
     private static final String TEMPLATE_CREATE = "admin/plugins/modulenotifygrumappingmanager/create_notifygrumappingmanager.html";
 
     private static final String HOSTILE = "Form <b>x</b> \"q\" <script>alert(1)</script>";
@@ -177,5 +179,30 @@ public class NotifygruMappingManagerTemplatesRenderTest
         assertTrue( strHtml.contains( "value=\"" + HOSTILE_ESCAPED + "\"" ), strHtml );
         assertFalse( strHtml.contains( HOSTILE ), strHtml );
         assertFalse( strHtml.contains( "<script>alert(1)" ), strHtml );
+    }
+
+    /**
+     * The error of the list (mapping missing or unknown, LUT-35417) is shown on the list, with its infos.
+     *
+     * @throws Exception
+     *             if the rendering fails
+     */
+    @Test
+    public void testManageShowsTheErrors( ) throws Exception
+    {
+        Map<String, Object> model = new HashMap<>( );
+        List<Object> listMappings = List.of( );
+        model.put( "notifygrumappingmanager_list", listMappings );
+        model.put( "list_provider", Map.of( ) );
+        model.put( "mapPositionLabel", Map.of( ) );
+        model.put( "paginator", new Paginator<>( listMappings, 10, "jsp/admin/plugins/modulenotifygrumappingmanager/ManageNotifygruMappingManagers.jsp",
+                Paginator.PARAMETER_PAGE_INDEX, "1" ) );
+        model.put( "nb_items_per_page", "10" );
+        model.put( "errors", List.of( Map.of( "message", "Mapping bh_pn4 no longer exists" ) ) );
+        model.put( "infos", List.of( Map.of( "message", "Info bh_pn4" ) ) );
+        String strHtml = render( TEMPLATE_MANAGE, model );
+
+        assertTrue( strHtml.contains( "Mapping bh_pn4 no longer exists" ), strHtml );
+        assertTrue( strHtml.contains( "Info bh_pn4" ), strHtml );
     }
 }
