@@ -39,14 +39,14 @@ import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
 
+import org.apache.commons.lang3.StringUtils;
+
 import fr.paris.lutece.plugins.modulenotifygrumappingmanager.business.NotifygruMappingManager;
 import fr.paris.lutece.plugins.modulenotifygrumappingmanager.business.NotifygruMappingManagerHome;
 import fr.paris.lutece.plugins.modulenotifygrumappingmanager.service.NotifygruMappingManagerService;
-import fr.paris.lutece.plugins.modulenotifygrumappingmanager.web.rs.Constants;
 import fr.paris.lutece.portal.service.message.AdminMessage;
 import fr.paris.lutece.portal.service.message.AdminMessageService;
 import fr.paris.lutece.portal.service.util.AppLogService;
-import fr.paris.lutece.portal.service.util.AppPathService;
 import fr.paris.lutece.portal.util.mvc.admin.annotations.Controller;
 import fr.paris.lutece.portal.util.mvc.commons.annotations.Action;
 import fr.paris.lutece.portal.util.mvc.commons.annotations.View;
@@ -97,8 +97,6 @@ public class NotifygruMappingManagerJspBean extends ManageModulenotifygrumapping
     private static final String MARK_NOTIFYGRU_FORM_LIST_PROVIDER = "list_provider";
     private static final String MARK_NOTIFYGRU_FORM_LIST_POSITION = "list_position";
     private static final String MARK_NOTIFYGRU_FORM_CURRENT_BEAN_KEY = "beankey";
-    private static final String MARK_BASE_URL = "BASE_URL";
-    private static final String MARK_KEY_AJAX = "AJAX_KEY";
     private static final String MARK_NOTIFYGRU_FORM_MAP_POSITION_LABEL = "mapPositionLabel";
 
     private static final String JSP_MANAGE_NOTIFYGRUMAPPINGMANAGERS = "jsp/admin/plugins/modulenotifygrumappingmanager/ManageNotifygruMappingManagers.jsp";
@@ -192,12 +190,8 @@ public class NotifygruMappingManagerJspBean extends ManageModulenotifygrumapping
             }
         }
 
-        UrlItem url = new UrlItem( AppPathService.getBaseUrl( request ) );
-
         model.put( MARK_NOTIFYGRU_FORM_LIST_POSITION, listPosition );
         model.put( MARK_NOTIFYGRU_FORM_CURRENT_BEAN_KEY, strCurrentBeanKey );
-        model.put( MARK_BASE_URL, url );
-        model.put( MARK_KEY_AJAX, Constants.KEY_BEAN );
 
         return getPage( PROPERTY_PAGE_TITLE_CREATE_NOTIFYGRUMAPPINGMANAGER, TEMPLATE_CREATE_NOTIFYGRUMAPPINGMANAGER, model );
     }
@@ -258,15 +252,7 @@ public class NotifygruMappingManagerJspBean extends ManageModulenotifygrumapping
         _notifygrumappingmanager.setFixedPhoneNumber( Integer.parseInt( request.getParameter( PARAMS_REQUEST_FIXED_PHONE_NUMBER ) ) );
         _notifygrumappingmanager.setDemandReference( Integer.parseInt( request.getParameter( PARAMS_REQUEST_DEMAND_REFERENCE ) ) );
 
-        try
-        {
-            _notifygrumappingmanager.setDemandeTypeId( Integer.parseInt( request.getParameter( PARAMS_REQUEST_DEMANDETYPE ) ) );
-        }
-        catch( NumberFormatException nfe )
-        {
-            _notifygrumappingmanager.setDemandeTypeId( 0 );
-            AppLogService.info( "Unable to parse entered value for integer DemandTypeId. Value set to 0" );
-        }
+        _notifygrumappingmanager.setDemandeTypeId( StringUtils.trimToEmpty( request.getParameter( PARAMS_REQUEST_DEMANDETYPE ) ) );
 
     }
 

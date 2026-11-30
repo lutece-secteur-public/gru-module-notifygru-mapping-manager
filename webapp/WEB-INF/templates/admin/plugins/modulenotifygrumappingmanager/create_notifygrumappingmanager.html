@@ -13,7 +13,7 @@
 			<@input type='hidden' name='beankey' value='${beankey!\'\'}' />
 			
 			<@formGroup labelFor='demandetype' labelKey='#i18n{modulenotifygrumappingmanager.create_notifygrumappingmanager.labelDemandeType}' helpKey='#i18n{modulenotifygrumappingmanager.create_notifygrumappingmanager.labelDemandeType.help}' mandatory=true>
-				<@input type='text' name='demandetype' value='0' />
+				<@input type='text' name='demandetype' id='demandetype' value='${notifygrumappingmanager.demandeTypeId!}' maxlength=255 mandatory=true />
 			</@formGroup>
 			
 			<@formGroup labelFor='demandreference' labelKey='#i18n{modulenotifygrumappingmanager.create_notifygrumappingmanager.labelDemandReference}' helpKey='#i18n{modulenotifygrumappingmanager.create_notifygrumappingmanager.labelDemandReference.help}' mandatory=true>

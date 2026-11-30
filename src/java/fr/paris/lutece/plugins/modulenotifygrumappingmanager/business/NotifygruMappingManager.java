@@ -62,7 +62,9 @@ public class NotifygruMappingManager implements Serializable
 
     private int _nEmail;
 
-    private int _nDemandeTypeId;
+    @NotBlank( message = "#i18n{modulenotifygrumappingmanager.validation.notifygrumappingmanager.DemandeTypeId.notEmpty}" )
+    @Size( max = 255, message = "#i18n{modulenotifygrumappingmanager.validation.notifygrumappingmanager.DemandeTypeId.size}" )
+    private String _strDemandeTypeId;
 
     private int _nDemandReference;
 
@@ -216,18 +218,18 @@ public class NotifygruMappingManager implements Serializable
     /**
      * @return the DemandeTypeId
      */
-    public int getDemandeTypeId( )
+    public String getDemandeTypeId( )
     {
-        return _nDemandeTypeId;
+        return _strDemandeTypeId;
     }
 
     /**
-     * @param nDemandeTypeId
+     * @param strDemandeTypeId
      *            the DemandeTypeId to set
      */
-    public void setDemandeTypeId( int nDemandeTypeId )
+    public void setDemandeTypeId( String strDemandeTypeId )
     {
-        this._nDemandeTypeId = nDemandeTypeId;
+        this._strDemandeTypeId = strDemandeTypeId;
     }
 
     /**

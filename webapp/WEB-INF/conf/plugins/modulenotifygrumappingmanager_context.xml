@@ -7,5 +7,4 @@
 
     <bean id="modulenotifygrumappingmanager.notifygruMappingManagerDAO"  class="fr.paris.lutece.plugins.modulenotifygrumappingmanager.business.NotifygruMappingManagerDAO" />  
     
-    <bean id="modulenotifygrumappingmanager.notifygruMappingManagerRest"  class="fr.paris.lutece.plugins.modulenotifygrumappingmanager.web.rs.NotifygruMappingManagerRest" />
 </beans>
