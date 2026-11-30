@@ -60,6 +60,7 @@ import fr.paris.lutece.portal.web.util.Pager;
 import fr.paris.lutece.util.ReferenceList;
 import fr.paris.lutece.util.url.UrlItem;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.math.NumberUtils;
 import java.util.HashMap;
 import java.util.stream.Collectors;
@@ -283,7 +284,7 @@ public class NotifygruMappingManagerJspBean extends MVCAdminJspBean
         _notifygrumappingmanager.setMobilePhoneNumber( position( request, PARAMS_REQUEST_MOBILE_PHONE_NUMBER ) );
         _notifygrumappingmanager.setFixedPhoneNumber( position( request, PARAMS_REQUEST_FIXED_PHONE_NUMBER ) );
         _notifygrumappingmanager.setDemandReference( position( request, PARAMS_REQUEST_DEMAND_REFERENCE ) );
-        _notifygrumappingmanager.setDemandeTypeId( NumberUtils.toInt( request.getParameter( PARAMS_REQUEST_DEMANDETYPE ), 0 ) );
+        _notifygrumappingmanager.setDemandeTypeId( StringUtils.trimToEmpty( request.getParameter( PARAMS_REQUEST_DEMANDETYPE ) ) );
     }
 
     /**

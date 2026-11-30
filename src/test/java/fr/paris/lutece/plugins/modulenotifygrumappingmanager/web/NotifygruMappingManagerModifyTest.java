@@ -75,7 +75,7 @@ public class NotifygruMappingManagerModifyTest extends LuteceTestCase
         MockHttpServletRequest request = new MockHttpServletRequest( );
         request.addParameter( "id", "12" );
         request.addParameter( "beankey", BEAN_KEY_NOT_OFFERED );
-        request.addParameter( "demandetype", "3" );
+        request.addParameter( "demandetype", " DT-3 " );
 
         NotifygruMappingManagerJspBean bean = new NotifygruMappingManagerJspBean( );
         bean.populate( request );
@@ -83,7 +83,7 @@ public class NotifygruMappingManagerModifyTest extends LuteceTestCase
 
         assertEquals( 12, mapping.getId( ) );
         assertEquals( BEAN_KEY_NOT_OFFERED, mapping.getBeanKey( ) );
-        assertEquals( 3, mapping.getDemandeTypeId( ) );
+        assertEquals( "DT-3", mapping.getDemandeTypeId( ) );
         assertEquals( NotifygruMappingManagerService.MAPPING_POSITION_NONE, mapping.getEmail( ) );
         assertEquals( NotifygruMappingManagerService.MAPPING_POSITION_NONE, mapping.getConnectionId( ) );
         assertEquals( NotifygruMappingManagerService.MAPPING_POSITION_NONE, mapping.getCustomerId( ) );

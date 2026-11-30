@@ -73,7 +73,7 @@ public final class NotifygruMappingManagerDAO implements INotifygruMappingManage
             daoUtil.setInt( nIndex++, notifygruMappingManager.getMobilePhoneNumber( ) );
             daoUtil.setInt( nIndex++, notifygruMappingManager.getFixedPhoneNumber( ) );
             daoUtil.setInt( nIndex++, notifygruMappingManager.getEmail( ) );
-            daoUtil.setInt( nIndex++, notifygruMappingManager.getDemandeTypeId( ) );
+            daoUtil.setString( nIndex++, notifygruMappingManager.getDemandeTypeId( ) );
             daoUtil.setInt( nIndex++, notifygruMappingManager.getDemandReference( ) );
     
             daoUtil.executeUpdate( );
@@ -108,7 +108,7 @@ public final class NotifygruMappingManagerDAO implements INotifygruMappingManage
                 notifygruMappingManager.setMobilePhoneNumber( daoUtil.getInt( nIndex++ ) );
                 notifygruMappingManager.setFixedPhoneNumber( daoUtil.getInt( nIndex++ ) );
                 notifygruMappingManager.setEmail( daoUtil.getInt( nIndex++ ) );
-                notifygruMappingManager.setDemandeTypeId( daoUtil.getInt( nIndex++ ) );
+                notifygruMappingManager.setDemandeTypeId( daoUtil.getString( nIndex++ ) );
                 notifygruMappingManager.setDemandReference( daoUtil.getInt( nIndex++ ) );
             }
         }
@@ -138,7 +138,7 @@ public final class NotifygruMappingManagerDAO implements INotifygruMappingManage
                 notifygruMappingManager.setMobilePhoneNumber( daoUtil.getInt( nIndex++ ) );
                 notifygruMappingManager.setFixedPhoneNumber( daoUtil.getInt( nIndex++ ) );
                 notifygruMappingManager.setEmail( daoUtil.getInt( nIndex++ ) );
-                notifygruMappingManager.setDemandeTypeId( daoUtil.getInt( nIndex++ ) );
+                notifygruMappingManager.setDemandeTypeId( daoUtil.getString( nIndex++ ) );
                 notifygruMappingManager.setDemandReference( daoUtil.getInt( nIndex++ ) );
             }
         }
@@ -174,7 +174,7 @@ public final class NotifygruMappingManagerDAO implements INotifygruMappingManage
             daoUtil.setInt( nIndex++, notifygruMappingManager.getMobilePhoneNumber( ) );
             daoUtil.setInt( nIndex++, notifygruMappingManager.getFixedPhoneNumber( ) );
             daoUtil.setInt( nIndex++, notifygruMappingManager.getEmail( ) );
-            daoUtil.setInt( nIndex++, notifygruMappingManager.getDemandeTypeId( ) );
+            daoUtil.setString( nIndex++, notifygruMappingManager.getDemandeTypeId( ) );
             daoUtil.setInt( nIndex++, notifygruMappingManager.getDemandReference( ) );
             daoUtil.setInt( nIndex, notifygruMappingManager.getId( ) );
     
@@ -204,7 +204,7 @@ public final class NotifygruMappingManagerDAO implements INotifygruMappingManage
                 notifygruMappingManager.setMobilePhoneNumber( daoUtil.getInt( nIndex++ ) );
                 notifygruMappingManager.setFixedPhoneNumber( daoUtil.getInt( nIndex++ ) );
                 notifygruMappingManager.setEmail( daoUtil.getInt( nIndex++ ) );
-                notifygruMappingManager.setDemandeTypeId( daoUtil.getInt( nIndex++ ) );
+                notifygruMappingManager.setDemandeTypeId( daoUtil.getString( nIndex++ ) );
                 notifygruMappingManager.setDemandReference( daoUtil.getInt( nIndex++ ) );
     
                 notifygruMappingManagerList.add( notifygruMappingManager );

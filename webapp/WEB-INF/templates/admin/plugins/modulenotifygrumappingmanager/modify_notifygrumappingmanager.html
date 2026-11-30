@@ -10,7 +10,7 @@
 			</@formGroup>
 			
 			<@formGroup labelFor='demandetype' labelKey='#i18n{modulenotifygrumappingmanager.modify_notifygrumappingmanager.labelDemandeType}' helpKey='#i18n{modulenotifygrumappingmanager.modify_notifygrumappingmanager.labelDemandeType.help}' mandatory=true>
-				<@input type='text' name='demandetype' id='demandetype' value='${notifygrumappingmanager.demandeTypeId}' />
+				<@input type='text' name='demandetype' id='demandetype' value='${notifygrumappingmanager.demandeTypeId!}' maxlength=255 mandatory=true />
 			</@formGroup>
 			
 			<@formGroup labelFor='demandreference' labelKey='#i18n{modulenotifygrumappingmanager.modify_notifygrumappingmanager.labelDemandReference}' helpKey='#i18n{modulenotifygrumappingmanager.modify_notifygrumappingmanager.labelDemandReference.help}' mandatory=true>

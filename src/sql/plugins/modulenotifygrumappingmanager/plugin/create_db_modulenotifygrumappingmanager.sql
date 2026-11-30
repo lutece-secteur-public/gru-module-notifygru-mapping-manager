@@ -15,7 +15,7 @@ customer_id int default 0 NOT NULL,
 mobilephonenumber int default 0 NOT NULL,
 fixedphonenumber int default 0 NOT NULL,
 email int default 0 NOT NULL,
-demandetype int default 0 NOT NULL,
+demandetype varchar(255) default '' NOT NULL,
 demand_reference int default 0 NOT NULL,
 PRIMARY KEY (id_notifygrumappingmanager)
 );
