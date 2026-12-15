@@ -46,6 +46,8 @@ public class NotifygruMappingManagerBusinessTest extends LuteceTestCase
     private final static int FIXEDPHONENUMBER2 = 2;
     private final static int EMAIL1 = 1;
     private final static int EMAIL2 = 2;
+    private final static String DEMANDETYPEID1 = "DemandeTypeId1";
+    private final static String DEMANDETYPEID2 = "DemandeTypeId2";
 
     public void testBusiness( )
     {
@@ -55,6 +57,7 @@ public class NotifygruMappingManagerBusinessTest extends LuteceTestCase
         notifygruMappingManager.setMobilePhoneNumber( MOBILEPHONENUMBER1 );
         notifygruMappingManager.setFixedPhoneNumber( FIXEDPHONENUMBER1 );
         notifygruMappingManager.setEmail( EMAIL1 );
+        notifygruMappingManager.setDemandeTypeId( DEMANDETYPEID1 );
 
         // Create test
         NotifygruMappingManagerHome.create( notifygruMappingManager );
@@ -63,18 +66,21 @@ public class NotifygruMappingManagerBusinessTest extends LuteceTestCase
         assertEquals( notifygruMappingManagerStored.getMobilePhoneNumber( ), notifygruMappingManager.getMobilePhoneNumber( ) );
         assertEquals( notifygruMappingManagerStored.getFixedPhoneNumber( ), notifygruMappingManager.getFixedPhoneNumber( ) );
         assertEquals( notifygruMappingManagerStored.getEmail( ), notifygruMappingManager.getEmail( ) );
+        assertEquals( notifygruMappingManagerStored.getDemandeTypeId( ), notifygruMappingManager.getDemandeTypeId( ) );
 
         // Update test
         notifygruMappingManager.setBeanKey( BEANKEY2 );
         notifygruMappingManager.setMobilePhoneNumber( MOBILEPHONENUMBER2 );
         notifygruMappingManager.setFixedPhoneNumber( FIXEDPHONENUMBER2 );
         notifygruMappingManager.setEmail( EMAIL2 );
+        notifygruMappingManager.setDemandeTypeId( DEMANDETYPEID2 );
         NotifygruMappingManagerHome.update( notifygruMappingManager );
         notifygruMappingManagerStored = NotifygruMappingManagerHome.findByPrimaryKey( notifygruMappingManager.getId( ) );
         assertEquals( notifygruMappingManagerStored.getBeanKey( ), notifygruMappingManager.getBeanKey( ) );
         assertEquals( notifygruMappingManagerStored.getMobilePhoneNumber( ), notifygruMappingManager.getMobilePhoneNumber( ) );
         assertEquals( notifygruMappingManagerStored.getFixedPhoneNumber( ), notifygruMappingManager.getFixedPhoneNumber( ) );
         assertEquals( notifygruMappingManagerStored.getEmail( ), notifygruMappingManager.getEmail( ) );
+        assertEquals( notifygruMappingManagerStored.getDemandeTypeId( ), notifygruMappingManager.getDemandeTypeId( ) );
 
         // List test
         NotifygruMappingManagerHome.getNotifygruMappingManagersList( );
