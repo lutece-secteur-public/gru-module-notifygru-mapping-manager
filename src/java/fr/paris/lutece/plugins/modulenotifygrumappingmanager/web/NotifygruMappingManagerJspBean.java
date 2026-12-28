@@ -48,7 +48,8 @@ import fr.paris.lutece.plugins.modulenotifygrumappingmanager.service.NotifygruMa
 import fr.paris.lutece.portal.service.admin.AccessDeniedException;
 import fr.paris.lutece.portal.service.message.AdminMessage;
 import fr.paris.lutece.portal.service.message.AdminMessageService;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.service.util.AppPathService;
 import fr.paris.lutece.portal.util.mvc.admin.MVCAdminJspBean;
 import fr.paris.lutece.portal.util.mvc.admin.annotations.Controller;
@@ -73,6 +74,7 @@ import java.util.stream.Collectors;
 @Controller( controllerJsp = "ManageNotifygruMappingManagers.jsp", controllerPath = "jsp/admin/plugins/modulenotifygrumappingmanager/", right = "MODULENOTIFYGRUMAPPINGMANAGER_MANAGEMENT", securityTokenEnabled = true )
 public class NotifygruMappingManagerJspBean extends MVCAdminJspBean
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
 
     // //////////////////////////////////////////////////////////////////////////
     // Constants
@@ -273,7 +275,7 @@ public class NotifygruMappingManagerJspBean extends MVCAdminJspBean
         }
         catch( NumberFormatException nfe )
         {
-            AppLogService.info( "insertion of mapping" );
+            LOGGER.debug( "No id in the request: the mapping is created" );
         }
 
         _notifygrumappingmanager.setBeanKey( request.getParameter( PARAMS_REQUEST_BEAN_KEY ) );
